@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #2f3640;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #0097e6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #40739e;
+        }
+
+        h3 {
+            margin-top: 20px;
+        }
+
+        .fake {
+            color: red;
+        }
+
+        .real {
+            color: green;
+        }
+
+        .warning {
+            color: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📰 Fake News Detection</h1>
+
+    <form method="POST" action="/predict">
+        <input type="text" name="news" value="{{ news_text }}" placeholder="Enter news here..." required>
+        <br>
+        <button type="submit">Check News</button>
+
+        {% if prediction %}
+            <h3 class="{% if 'FAKE' in prediction %}fake{% elif 'REAL' in prediction %}real{% else %}warning{% endif %}">
+                {{ prediction }}
+            </h3>
+        {% endif %}
+    </form>
+
+</body>
+</html>
+
+
+
